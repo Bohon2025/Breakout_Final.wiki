@@ -42,6 +42,15 @@ For the description of the code I'm going to go through each of the modules and 
 * hit
    -This sets **hitx** to 1'b1, **topbotcol**, and **LRcol** to 1'b0 continuously. It also loops through this state until rst is pushed.
 
+### 60hz Clock (Counter.v)
+-This module gets inputs 50Mhz clock and rst
+-This module outputs clk60 (a 60hz clock)
+
+-For this module I created a counter like the example in class where I start by registering a 26 bit variable named tick. I then divide 50million by 60 to figure out how many 50Mhz clk cycles are needed for 1/60th of a second. After getting that number I just had tick increase by one every clock cycle and until the desired number was reached, then set the clk60 output to 1'b1 and tick back to 0. This process is repeated to generate a 60hz clock which makes the game playable for the human eye.
+
+### Paddle Movement (Paddlemove.v)
+-This module
+
 
 ## Video
 https://youtu.be/wZkH2jibl4Q 
