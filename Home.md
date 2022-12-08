@@ -29,7 +29,7 @@ For the description of the code I'm going to go through each of the modules and 
 
 -There is a FSM in this module that has the states of **Start**, **init**, **display**, **hit**, **tb**, and **lr**
 
-*Start
+* Start
  
 
 
