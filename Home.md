@@ -27,9 +27,11 @@ For the description of the code I'm going to go through each of the modules and 
 
 -This module outputs the hitx signal(whether the block was hit or not), topbotcol (signals a collision on the top or bottom on the block), and a LRcol (signals a collision on the left or right side of the block)
 
--There is a FSM in this module that has the states of Start, init, display, hit, tb, and lr
+-There is a FSM in this module that has the states of **Start**, **init**, **display**, **hit**, **tb**, and **lr**
 
-- 
+*Start
+ 
+
 
 
 ## Video
