@@ -10,7 +10,7 @@ When playing this game the trajectory of the ball off the paddle is determined b
 For the description of the code I'm going to go through each of the modules and the components of each like a web
 
 ### Top Level Module (Breakout_Control)
--To start we register our 4 inputs as Left, Right, Strt, and rst <br />
+-To start we register our 4 inputs as Left, Right, Strt, and rst. And our outputs as all of the VGA outputs from the supplied VGA module <br />
 
 -This module has a FSM that splits the game into 1 of 4 different states (Start, Play, Win, or Lose) depending on where the ball is and how many  blocks are hit<br />
 
