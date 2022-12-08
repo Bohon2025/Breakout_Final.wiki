@@ -20,7 +20,7 @@ For the description of the code I'm going to go through each of the modules and 
 
 -Finally it instantiates all of the block, VGA, ball movement, paddle movement, and 60hz clock modules 
 
-### Block Module
+### Block Module (Block)
 -This module intakes the 50Mhz clock, 
 
 
