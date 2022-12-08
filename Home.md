@@ -30,8 +30,17 @@ For the description of the code I'm going to go through each of the modules and 
 -There is a FSM in this module that has the states of **Start**, **init**, **display**, **hit**, **tb**, and **lr**
 
 * Start
- 
-
+   -This is the starting state when the rst button is pressed
+* init
+   -This initializes outputs to  "<= 1'b0" to make sure they are off
+* display
+   -This state repeats until it detects that the ball coords are withing the boundary of the block and sets next state to either **lr** or **tb**
+* lr
+   -This sets LRcol and hitx to 1'b1 and moves to **hit** state
+* tb
+   -This sets topbotcol and hitx to 1'b1 and moves to **hit** state
+* hit
+   -This sets hitx to 1'b1, topbotcol, and LRcol to 1'b0 continuously. It also loops through this state until rst is pushed.
 
 
 ## Video
