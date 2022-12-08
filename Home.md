@@ -10,20 +10,20 @@ When playing this game the trajectory of the ball off the paddle is determined b
 For the description of the code I'm going to go through each of the modules and the components of each like a web
 
 ### Top Level Module (BreakoutControl.v)
--To start we register our 4 inputs as Left, Right, Strt, and rst. And our outputs as all of the VGA outputs from the supplied VGA module <br />
+-To start we register our 4 inputs as **Left**, **Right**, **Strt**, and **rst**. And our outputs as all of the VGA outputs from the supplied VGA module <br />
 
 -The wires for all of the collisions that interlock in between the module instantiations 
 
 -Parameters to determine starting position of blocks
 
--This module has a FSM that splits the game into 1 of 4 different states (Start, Play, Win, or Lose) depending on where the ball is and how many  blocks are hit<br />
+-This module has a FSM that splits the game into 1 of 4 different states (**Start**, **Play**, **Win**, or **Lose**) depending on where the ball is and how many  blocks are hit<br />
 
 -It also has a piece of code that cuts the 50Mhz clock to a 25Mhz clock for the VGA module.<br />
 
--Finally it instantiates all of the block, VGA, ball movement, paddle movement, and 60hz clock modules 
+-Finally it instantiates all of the _block_, _VGA_, _ball movement_, _paddle movement_, and _60hz clock _modules 
 
 ### Block Module (Block.v)
--This module intakes the 60hz clock, rst, start, ball coordinates, starting coordinates. <br />
+-This module intakes the **60hz clock**, **rst**, **start**, **ball coordinates**, **starting coordinates**. <br />
 
 -This module outputs the hitx signal(whether the block was hit or not), topbotcol (signals a collision on the top or bottom on the block), and a LRcol (signals a collision on the left or right side of the block)
 
