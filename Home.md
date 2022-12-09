@@ -20,6 +20,8 @@ For the description of the code I'm going to go through each of the modules and 
 
 -It also has a piece of code that cuts the 50Mhz clock to a 25Mhz clock for the VGA module.<br />
 
+-It contains a loop that cycles through all of the pixels of the screen using the 25Mhz clock
+
 -Finally it instantiates all of the _block_, _VGA_, _ball movement_, _paddle movement_, and _60hz clock _modules 
 
 ### Block Module (Block.v)
@@ -82,8 +84,38 @@ For the description of the code I'm going to go through each of the modules and 
    - this will loop through Move and increment the ball x and y position by the determined values based off of the most recent collision detected
    - if top or bottom block or ceiling collisions are detected it will go to the Switchy state and change the trajectory accordingly.
    - if left or right block collisions are detected it will go to the Swtichx state and change the trajectory as needed
+   - if padcol is detected then Padcol is the next state
+   - the UD and LR registers are what tell the move state what direction the ball needs to go with a section of if else functions
+* Switchy
+   - this state detects if the ball is going up or down based on UD and flips it
+* SwitchL
+   - this state detects if the ball is contacting at a sharp angle or a 45degree angle and flips the LR to what it needs to be
+* SwitchR
+   - this state is similar to the SwitchL but it is just with the right side
+* Padcol
+   - has a case statement that is dependent on the padAng bus signal that is from the paddlemov, this signal will tell the case what the new LR trajectory of the ball needs to be
+* Done
+   - this will loop through itself and continuously send L <= 1'b1; if the ball passes the bottom of the screen to signal that the user has lost
 
+### Display Module (Display.v)
+-inputs x and y positions of everything, clk, rst, and all of the hit wires of the blocks
+-outputs and a 3bit color signal that goes to the VGA module
 
+-This module uses the loop in the top level module that loops through all of the pixels on the screen to detect what pixel is going to be displayed and then the display module compares that pixel to the coordinates of all other components in the game and will output the appropriate color if something is supposed to be displayed and will have a default background color if not
+
+-There is a FSM that has Start, xypos, black, colour, white, Win, and Loss
+
+* Start
+   - loop itself until start button is pressed
+* xypos
+   - detects the pixel that is needs the color signal to be set and compares it to the locations of all the components and will send the next state to whatever color state you want for that particular component, but it will default to a color if nothing is detected. If the pixel is where a block should be but the hit signal for that block is on, then the pixel will display the default color.
+* For black, colour, white, Win, and Loss
+   - the black, colour, and white cases just set the color output to a particular color
+   - the Win and Loss cases will display the entire screen as a color to show the user whether they have won or lost
+
+### VGA Module (vga_adapter.v)
+- I DID NOT WRITE ANY OF THIS CODE
+- I obtained this code from Lukas Tackett
 
 ## Video
 https://youtu.be/wZkH2jibl4Q 
