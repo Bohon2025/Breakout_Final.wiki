@@ -115,7 +115,7 @@ For the description of the code I'm going to go through each of the modules and 
 
 ### VGA Module (vga_adapter.v)
 - I DID NOT WRITE ANY OF THIS CODE
-- I obtained this code from Lukas Tackett
+- I obtained this code from Lukas Tackett ([tacketle@miamioh.edu](mailto:tacketle@miamioh.edu)) via email who claimed to have received it from Chris Lallo ([Lalloct@miamioh.edu](mailto:Lalloct@miamioh.edu))
 
 ## Video
 https://youtu.be/wZkH2jibl4Q 
