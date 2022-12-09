@@ -30,17 +30,17 @@ For the description of the code I'm going to go through each of the modules and 
 -There is a FSM in this module that has the states of **Start**, **init**, **display**, **hit**, **tb**, and **lr**
 
 * Start
-   -This is the starting state when the rst button is pressed
+   - This is the starting state when the rst button is pressed
 * init
-   -This initializes outputs to  "<= 1'b0" to make sure they are off
+   - This initializes outputs to  "<= 1'b0" to make sure they are off
 * display
-   -This state repeats until it detects that the ball coords are withing the boundary of the block and sets next state to either **lr** or **tb**
+   - This state repeats until it detects that the ball coords are withing the boundary of the block and sets next state to either **lr** or **tb**
 * lr
-   -This sets **LRcol** and **hitx** to 1'b1 and moves to **hit** state
+   - This sets **LRcol** and **hitx** to 1'b1 and moves to **hit** state
 * tb
-   -This sets **topbotcol** and **hitx** to 1'b1 and moves to **hit** state
+   - This sets **topbotcol** and **hitx** to 1'b1 and moves to **hit** state
 * hit
-   -This sets **hitx** to 1'b1, **topbotcol**, and **LRcol** to 1'b0 continuously. It also loops through this state until rst is pushed.
+   - This sets **hitx** to 1'b1, **topbotcol**, and **LRcol** to 1'b0 continuously. It also loops through this state until rst is pushed.
 
 ### 60hz Clock (Counter.v)
 -This module gets inputs 50Mhz clock and rst
@@ -61,7 +61,10 @@ For the description of the code I'm going to go through each of the modules and 
 * Wait
    - This state as the paddle appear where it is until the left or right button is pressed then it will set the next state to MoveL or MoveR or loop through the Wait state. This also detects where the ball is located and sends a signal to the ball movement module depending on the section of the paddle that the ball hit
 * MoveL
-   - This state will constantly loop through as long as the left button is pressed and stops if it hits the left side of the screen
+   - This state moves the paddle left in increments of 1 pixel as long as the left button is held down and will stop if it hits the left screen edge
+* MoveR
+   - This state moves the paddle right in increments of 1 pixel as long as the right button is held down and will stop if it hits the right screen edge
+
 
 
 ## Video
