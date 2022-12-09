@@ -23,9 +23,9 @@ For the description of the code I'm going to go through each of the modules and 
 -Finally it instantiates all of the _block_, _VGA_, _ball movement_, _paddle movement_, and _60hz clock _modules 
 
 ### Block Module (Block.v)
--This module intakes the **60hz clock**, **rst**, **start**, **ball coordinates**, **starting coordinates**. <br />
+-inputs **60hz clock**, **rst**, **start**, **ball coordinates**, **starting coordinates**. <br />
 
--This module outputs the hitx signal(whether the block was hit or not), topbotcol (signals a collision on the top or bottom on the block), and a LRcol (signals a collision on the left or right side of the block)
+-outputs hitx signal(whether the block was hit or not), topbotcol (signals a collision on the top or bottom on the block), and a LRcol (signals a collision on the left or right side of the block)
 
 -There is a FSM in this module that has the states of **Start**, **init**, **display**, **hit**, **tb**, and **lr**
 
@@ -49,14 +49,19 @@ For the description of the code I'm going to go through each of the modules and 
 -For this module I created a counter like the example in class where I start by registering a 26 bit variable named tick. I then divide 50million by 60 to figure out how many 50Mhz clk cycles are needed for 1/60th of a second. After getting that number I just had tick increase by one every clock cycle and until the desired number was reached, then set the clk60 output to 1'b1 and tick back to 0. This process is repeated to generate a 60hz clock which makes the game playable for the human eye.
 
 ### Paddle Movement (Paddlemove.v)
--This module gets inputs **rst**, 50Mhz clock, 60hz clock, **Left**, **Right**, **start**, and ball coords
--This module outputs **padx**, **pady**, **Padcol**, and **PadAng**
+-This module is used for moving the paddle and letting the ball movement module know what kind of collision is detected from the paddle. 
+-inputs **rst**, 50Mhz clock, 60hz clock, **Left**, **Right**, **start**, and ball coords
+-outputs **padx**, **pady**, **Padcol**, and **PadAng**
 -Parameters 
 
 -This module contains an FSM that contains that states, **Start**, **Wait**, **MoveL**, and **MoveR**
 
 * Start
-   - 
+   - This state repeats until the start button is pressed
+* Wait
+   - This state as the paddle appear where it is until the left or right button is pressed then it will set the next state to MoveL or MoveR or loop through the Wait state. This also detects where the ball is located and sends a signal to the ball movement module depending on the section of the paddle that the ball hit
+* MoveL
+   - This state will constantly loop through as long as the left button is pressed and stops if it hits the left side of the screen
 
 
 ## Video
