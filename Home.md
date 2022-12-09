@@ -65,6 +65,24 @@ For the description of the code I'm going to go through each of the modules and 
 * MoveR
    - This state moves the paddle right in increments of 1 pixel as long as the right button is held down and will stop if it hits the right screen edge
 
+### Ball Movement (Ballmove.v)
+-This module gets signals based off of where the ball is and will change its trajectory based off of what collision signal is detected
+-inputs rst, 50Mhz clock, 60hz clock, start, all block collisions, and paddle collisions
+-outputs ball coordinates and whether the player has lost the game due to missing the ball(L)
+
+-There is a FSM with the states Start, Startpos, Startmove, Move, SwitchL, SwitchR, SwitchY, Padcol, and Done
+
+* Start
+- immediately goes to Startpos and sets ball coordinates to starting position
+* Startpos
+- loops itself until start button is pressed then changes states to Startmove
+* Startmove
+- changes next state to Move and sets the ball movement to go straight down
+* Move 
+- this will loop through Move and increment the ball x and y position by the determined values based off of the most recent collision detected
+- if top or bottom block or ceiling collisions are detected it will go to the Switchy state and change the trajectory accordingly.
+- if left or right block collisions are detected it will go to the Swtichx state and change the trajectory as needed
+
 
 
 ## Video
