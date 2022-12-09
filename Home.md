@@ -73,15 +73,15 @@ For the description of the code I'm going to go through each of the modules and 
 -There is a FSM with the states Start, Startpos, Startmove, Move, SwitchL, SwitchR, SwitchY, Padcol, and Done
 
 * Start
-- immediately goes to Startpos and sets ball coordinates to starting position
+   - immediately goes to Startpos and sets ball coordinates to starting position
 * Startpos
-- loops itself until start button is pressed then changes states to Startmove
+   - loops itself until start button is pressed then changes states to Startmove
 * Startmove
-- changes next state to Move and sets the ball movement to go straight down
+   - changes next state to Move and sets the ball movement to go straight down
 * Move 
-- this will loop through Move and increment the ball x and y position by the determined values based off of the most recent collision detected
-- if top or bottom block or ceiling collisions are detected it will go to the Switchy state and change the trajectory accordingly.
-- if left or right block collisions are detected it will go to the Swtichx state and change the trajectory as needed
+   - this will loop through Move and increment the ball x and y position by the determined values based off of the most recent collision detected
+   - if top or bottom block or ceiling collisions are detected it will go to the Switchy state and change the trajectory accordingly.
+   - if left or right block collisions are detected it will go to the Swtichx state and change the trajectory as needed
 
 
 
