@@ -114,7 +114,7 @@ For the description of the code I'm going to go through each of the modules and 
    - the Win and Loss cases will display the entire screen as a color to show the user whether they have won or lost
 
 ### VGA Module (vga_adapter.v)
-- I DID NOT WRITE ANY OF THIS CODE
+- I DID NOT WRITE ANY OF THE VGA MODULE CODE
 - I obtained this code from Lukas Tackett ([tacketle@miamioh.edu](mailto:tacketle@miamioh.edu)) via email who claimed to have received it from Chris Lallo ([Lalloct@miamioh.edu](mailto:Lalloct@miamioh.edu))
 
 ## Video of a Working Example 
